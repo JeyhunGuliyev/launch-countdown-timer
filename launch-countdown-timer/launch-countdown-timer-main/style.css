@@ -1,0 +1,135 @@
+/* Google Fonts - Red Hat Text şriftinin qoşulması */
+@import url('https://fonts.googleapis.com/css2?family=Red+Hat+Text:wght@700&display=swap');
+
+:root {
+  /* Style Guide-dan götürülmüş rənglər */
+  --grayish-blue: hsl(237, 18%, 59%);
+  --soft-red: hsl(345, 95%, 68%);
+  --white: hsl(0, 0%, 100%);
+  --dark-desaturated-blue: hsl(236, 21%, 26%);
+  --very-dark-blue: hsl(235, 16%, 14%);
+  --very-dark-mostly-black: hsl(234, 17%, 12%);
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: 'Red Hat Text', sans-serif;
+  min-height: 100vh;
+  background-color: var(--very-dark-mostly-black);
+  /* Arxa fona ulduzlar və təpələr şəklini yerləşdiririk */
+  background-image: url('./images/bg-stars.svg'), url('./images/pattern-hills.svg');
+  background-repeat: repeat, no-repeat;
+  background-position: top center, bottom center;
+  background-size: auto, 100% auto;
+  color: var(--white);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  align-items: center;
+  text-align: center;
+}
+
+.container {
+  margin-top: 130px;
+  padding: 0 20px;
+}
+
+h1 {
+  font-size: 1.25rem;
+  letter-spacing: 6px;
+  text-transform: uppercase;
+  color: var(--white);
+  margin-bottom: 60px;
+}
+
+/* Taymer bloklarının düzülüşü */
+.countdown {
+  display: flex;
+  gap: 30px;
+  justify-content: center;
+  flex-wrap: wrap;
+}
+
+.card-container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 15px;
+}
+
+/* Kartların görünüşü */
+.card {
+  position: relative;
+  background-color: var(--dark-desaturated-blue);
+  color: var(--soft-red);
+  font-size: 5rem;
+  font-weight: 700;
+  width: 140px;
+  height: 140px;
+  border-radius: 8px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  box-shadow: 0 10px 0 0 var(--very-dark-blue);
+}
+
+/* Kartın ortasındakı cizgi effekti */
+.card::before {
+  content: '';
+  position: absolute;
+  top: 50%;
+  left: 0;
+  width: 100%;
+  height: 1px;
+  background-color: rgba(0, 0, 0, 0.25);
+}
+
+.label {
+  font-size: 0.85rem;
+  text-transform: uppercase;
+  letter-spacing: 4px;
+  color: var(--grayish-blue);
+}
+
+/* Footer və sosial ikonlar */
+footer {
+  margin-bottom: 60px;
+}
+
+.social-links {
+  display: flex;
+  gap: 30px;
+}
+
+.social-links a img {
+  transition: transform 0.2s, filter 0.2s;
+}
+
+.social-links a:hover img {
+  /* Hover zamanı ikonların çəhrayı/qırmızımtıl yanması */
+  filter: invert(56%) sepia(59%) saturate(2852%) hue-rotate(315deg) brightness(101%) contrast(98%);
+  transform: scale(1.1);
+}
+
+/* Mobil ekranlar üçün responsive tənzimləmə */
+@media (max-width: 600px) {
+  .countdown {
+    gap: 15px;
+  }
+
+  .card {
+    width: 70px;
+    height: 70px;
+    font-size: 2.2rem;
+  }
+
+  .label {
+    font-size: 0.65rem;
+    letter-spacing: 2px;
+  }
+}
